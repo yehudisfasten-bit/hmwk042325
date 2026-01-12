@@ -1,0 +1,21 @@
+﻿@using hmwk042325.data
+@model AccountViewModel
+
+<div class="row">
+    <div class="col-md-6 offset-md-3">
+        @foreach (Ad a in Model.ads)
+        {
+            <div class="bg-light p-4 rounded shadow mb-3">
+                <h5>Listed by @Model.Person.Name</h5>
+                <h5>Listed on @a.Date.ToShortDateString()</h5>
+                <h5>Phone Number: @a.PhoneNumber</h5>
+                <h3>Details:</h3>
+                <p>@a.Description</p>
+               <form method="post" action="/home/delete">
+                        <input type="hidden" name="adId" value="@a.Id" />
+                        <button class="btn btn-danger w-10">Delete</button>
+               </form>
+            </div>
+        }
+    </div>
+</div>
